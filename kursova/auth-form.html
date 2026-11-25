@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <title>Реєстрація — Магазин фітнес-обладнання</title>
+    <link type="text/css" href="auth-form.css" rel="stylesheet">
+    <script src="auth.js"></script>
+</head>
+
+<body>
+    <div class="form-bg">
+        <div class="form-container">
+
+            <!--login block-->
+            <div id="login-box">
+                <h2>Вхід в особистий кабінет</h2>
+
+                <form action="#" onsubmit="return validateLoginForm()" novalidate>
+                    <div class="form-row">
+                        <label for="login-email">Email:</label>
+                        <input type="email" id="login-email" name="email" placeholder="yourmail@gmail.com">
+                        <span id="err-login-email" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="login-password">Пароль:</label>
+                        <input type="password" id="login-password" name="password" placeholder="Введіть пароль">
+                        <span id="err-login-password" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-buttons">
+                        <input type="submit" value="Увійти">
+                    </div>
+
+                    <div class="form-footer-links">
+                        Ще не маєте акаунту? <a href="#" onclick="switchForm('register'); return false;">Зареєструватися</a>
+                    </div>
+                </form>
+            </div>
+
+            <!--registrarion block-->
+            <div id="register-box" class="hidden">
+                <h2>Реєстрація клієнта фітнес-магазину</h2>
+
+                <form action="#" onsubmit="return validateRegForm()" novalidate>
+                    <div class="form-row">
+                        <label for="reg-surname">Прізвище:</label>
+                        <input type="text" id="reg-surname" name="reg_surname" placeholder="Мізерний">
+                        <span id="err-surname" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="reg-name">Ім'я:</label>
+                        <input type="text" id="reg-name" name="reg_name" placeholder="Іван">
+                        <span id="err-name" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" placeholder="yourmail@gmail.com">
+                        <span id="err-email" class="error-msg"></span>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="password">Пароль:</label>
+                        <input type="password" id="password" name="password" placeholder="Введіть пароль">
+                        <span id="err-password" class="error-msg"></span>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-row">
+                        <label>
+                            <input type="checkbox" name="discount_sub"> Отримувати повідомлення на пошту
+                        </label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <input type="submit" value="Зареєструватися">
+                        <input type="reset" value="Очистити">
+                    </div>
+
+                    <div class="form-footer-links">
+                        Вже зареєстровані? <a href="#" onclick="switchForm('login'); return false;">Увійти</a>
+                    </div>
+                </form>
+            </div>
+
+            <br><br>
+            <a href="main.html?auth=0" class="back-link"> Повернутися на головну</a>
+        
+        </div>
+    </div>
+</body>
+
+</html>

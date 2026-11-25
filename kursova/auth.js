@@ -40,9 +40,7 @@ function validateRegForm() {
     if (isValid) {
         window.location.href = "main.html?auth=1";
     }
-    else{
-        return false;
-    }
+    return false;
 }
 //validation login form
 function validateLoginForm(){
@@ -71,11 +69,15 @@ function validateLoginForm(){
 
     //if registered open the full page
     if (isValid) {
+        //check if admin
+        if(email == "admin_company@gmail.com" && password == "admin"){
+            window.location.href = "admin.html?auth=1";
+        }
+        else{
         window.location.href = "main.html?auth=1";
+        }
     }
-    else{
-        return false;
-    }
+    return false;
 }
 //switch registration and login form
 function switchForm(target) {

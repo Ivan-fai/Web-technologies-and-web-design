@@ -86,8 +86,6 @@ function checkAuth() {
     const guestBlock = document.getElementById("for-guest");
     const contentButton = document.getElementById("nav-content");
     const basketButton = document.getElementById("nav-basket");
-
-    isAuthorized = true;//for testing authorized user
     
     if (isAuthorized) {
         authBlock.classList.remove("hidden");

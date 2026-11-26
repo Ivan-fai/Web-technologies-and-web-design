@@ -1,0 +1,138 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #0f172a;
+    padding: 24px;
+}
+
+.layout {
+    max-width: 1300px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.sidebar {
+    background: #ed984f;
+    padding: 20px;
+    position: sticky;
+    top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    border: 2px solid #985114;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.category-list {
+    list-style: none;
+    height: 470px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.category-item {
+    padding: 10px 12px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #334155;
+    transition: 0.2s;
+}
+
+.category-item.active {
+    background: #e0e7ff;
+    color: #000000;
+}
+
+.see-all-btn {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #9011cb;
+    background: #955baf;
+    color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.see-all-btn:hover {
+    background: #c26fe9;
+}
+
+.content {
+    background: #f1ec8c;
+    padding: 24px;
+    min-height: 80vh;
+    border:2px solid #747526;
+}
+
+.content-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.card {
+    border: 1px solid #e2e8f0;
+    border-radius: 2px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #000000;
+}
+
+.card img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    background: #f8fafc;
+}
+
+.card-info {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    gap: 8px;
+}
+
+.card-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.card-bottom {
+    margin-top: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 8px;
+    border-top: 1px solid #a2b20d;
+}
+
+.price {
+    font-weight: 700;
+    color: #4f46e5;
+}

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна №10 — Каталог</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="index.js" defer></script>
+</head>
+<body>
+    <div class="layout">
+        <div class="sidebar">
+            <h2>Categories</h2>
+            <ul id="categories" class="category-list"></ul>
+            <button id="see-all-btn" class="see-all-btn" onclick="fetchProducts()">See all products</button>
+        </div>
+
+        <div class="content">
+            <div class="content-header">
+                <h1 id="current-title">All products</h1>
+                <span id="status-text"></span>
+            </div>
+            <div id="products" class="products-grid"></div>
+        </div>
+    </div>
+</body>
+</html>

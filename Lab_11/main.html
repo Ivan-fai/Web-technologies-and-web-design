@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="utf-8">
+    <title>Каталог фітнес-обладнання (jQuery + JSON)</title>
+    <link type="text/css" href="main.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+
+<body id="main">
+<div class="main">
+    <div class="header">
+        <h1>Обладнання для фітнес-тренувань</h1>
+        <img src="content/background.png" alt="photo" width="60%" height="170px">
+    </div>
+
+    <div class="menu">
+        <ul id="nav">
+            <li><a href="#" data-tab="home" class="nav-link active-nav">Головна</a></li>
+            <li><a href="#" data-tab="content" class="nav-link">Каталог товарів</a></li>
+        </ul>
+    </div>
+
+    <div class="page-section tab-home">
+        <div class="details-wrapper">
+            <div class="details-card">
+                <div class="details-info" style="text-align: center;">
+                    <h2>Ласкаво просимо до інтернет-каталогу фітнес-обладнання!</h2>
+                </div>
+                <div class="details-description">
+                    <h3>Про наш магазин</h3>
+                    <p>
+                        Інформаційна система для підбору професійного та домашнього спортивного інвентарю 
+                        від перевірених світових виробників — InterAtletika, LiveUp, Hop-Sport, Adidas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-main">
+            <div class="slider-bg" id="slider-1">
+                <div class="slider">
+                    <div class="photo">
+                        <img src="for-slider/slide1.jpg" alt="Спортивний інвентар">
+                        <div class="slideText">Даємо знижку на будь-яку першу покупку у 20%!</div>
+                    </div>
+                    <div class="photo">
+                        <img src="for-slider/slide2.jpg" alt="Інструкція">
+                        <div class="slideText">Надаємо чіткі інструкції та підтримку щодо встановлення інвентарю</div>
+                    </div>
+                    <div class="photo">
+                        <img src="for-slider/slide3.jpg" alt="Третій слайд">
+                        <div class="slideText">У разі замовлення облаштування спортзалу даємо знижку 5% на кожен товар</div>
+                    </div>
+                    <a class="prev" data-step="-1">&lt;</a>
+                    <a class="next" data-step="1">&gt;</a>
+                </div>
+                <div class="slider-dots">
+                    <span class="slider-dots_item" data-slide="0"></span>
+                    <span class="slider-dots_item" data-slide="1"></span>
+                    <span class="slider-dots_item" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="slider-main">
+            <div class="slider-bg" id="slider-2">
+                <div class="slider">
+                    <div class="photo">
+                        <img src="content/dumbbell.png" alt="Розбірні гантелі">
+                        <div class="slideText product-slide-text">
+                            <h3>Розбірні гантелі з композитним покриттям</h3>
+                            <p>Універсальний снаряд для домашніх та зальних тренувань. Регулювання ваги від 2 до 24 кг.</p>
+                        </div>
+                    </div>
+                    <div class="photo">
+                        <img src="content/gym_bench.png" alt="Спортивна лава">
+                        <div class="slideText product-slide-text">
+                            <h3>Регульована атлетична лава</h3>
+                            <p>Посилена сталева рама витримує навантаження до 250 кг, 7 положень спинки.</p>
+                        </div>
+                    </div>
+                    <div class="photo">
+                        <img src="content/resistance_bands.png" alt="Фітнес-резинки">
+                        <div class="slideText product-slide-text">
+                            <h3>Набір трубчастих еспандерів (5 рівнів опору)</h3>
+                            <p>Компактна заміна блочним тренажерам. Сумарне навантаження комбінується до 45 кг.</p>
+                        </div>
+                    </div>
+                    <a class="prev" data-step="-1">&lt;</a>
+                    <a class="next" data-step="1">&gt;</a>
+                </div>
+                <div class="slider-dots">
+                    <span class="slider-dots_item" data-slide="0"></span>
+                    <span class="slider-dots_item" data-slide="1"></span>
+                    <span class="slider-dots_item" data-slide="2"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="content" class="catalog-wrapper page-section tab-content hidden">
+        
+        <div class="category-tabs">
+            <button class="cat-btn active-cat" data-category="all">Усі категорії</button>
+            <button class="cat-btn" data-category="cardio">Кардіо та фітнес</button>
+            <button class="cat-btn" data-category="strength">Силове обладнання</button>
+        </div>
+
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Пошук за назвою товару (наживо)...">
+            <select id="manufacturer-filter" class="manufacturer-select">
+                <option value="all">Усі виробники</option>
+            </select>
+            <button id="reset-filters-btn" class="search-btn">Скинути</button>
+        </div>
+
+        <form id="add-product-form" class="add-form">
+            <input type="text" id="new-name" placeholder="Назва товару" required>
+            <select id="new-category">
+                <option value="cardio">Кардіо / Фітнес</option>
+                <option value="strength">Силове</option>
+            </select>
+            <input type="text" id="new-manufacturer" placeholder="Виробник" required>
+            <input type="number" id="new-amount" placeholder="Кількість" min="1" value="5" required>
+            <button type="submit" class="search-btn">Додати в JSON</button>
+            <button type="button" id="download-json-btn" class="search-btn">Зберегти в JSON</button>
+        </form>
+
+        <div id="store-grid" class="grid-container"></div>
+    </div>
+
+    <div class="footer">
+        <p>©2026 Мізерний Іван</p>
+    </div>
+</div>
+
+<script src="main.js"></script>
+</body>
+</html>

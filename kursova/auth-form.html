@@ -16,7 +16,7 @@
             <div id="login-box">
                 <h2>Вхід в особистий кабінет</h2>
 
-                <form action="#" onsubmit="return validateLoginForm()" novalidate>
+                <form action="login.php" method="post" onsubmit="return validateLoginForm()" novalidate>
                     <div class="form-row">
                         <label for="login-email">Email:</label>
                         <input type="email" id="login-email" name="email" placeholder="yourmail@gmail.com">
@@ -43,7 +43,7 @@
             <div id="register-box" class="hidden">
                 <h2>Реєстрація клієнта фітнес-магазину</h2>
 
-                <form action="#" onsubmit="return validateRegForm()" novalidate>
+                <form action="register.php" method="post" onsubmit="return validateRegForm()" novalidate>
                     <div class="form-row">
                         <label for="reg-surname">Прізвище:</label>
                         <input type="text" id="reg-surname" name="reg_surname" placeholder="Мізерний">

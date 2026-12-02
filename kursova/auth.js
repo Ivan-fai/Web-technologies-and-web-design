@@ -38,7 +38,7 @@ function validateRegForm() {
     }
     //if registered open the full page
     if (isValid) {
-        window.location.href = "main.html?auth=1";
+        return true;
     }
     return false;
 }
@@ -69,13 +69,7 @@ function validateLoginForm(){
 
     //if registered open the full page
     if (isValid) {
-        //check if admin
-        if(email == "admin_company@gmail.com" && password == "admin"){
-            window.location.href = "admin.html?auth=1";
-        }
-        else{
-        window.location.href = "main.html?auth=1";
-        }
+        return true; 
     }
     return false;
 }

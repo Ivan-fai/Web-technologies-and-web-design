@@ -20,16 +20,16 @@
 
         <div class="admin-form-box">
             <h2>Додати новий товар</h2>
-            <form id="add-product-form" onsubmit="return addNewProduct()" novalidate>
+            <form id="add-product-form" action="add_product.php" method="post" onsubmit="return validateProductForm()" novalidate>
                 <div class="form-row">
                     <label for="prod-name">Назва товару:</label>
-                    <input type="text" id="prod-name" placeholder="Наприклад: Гантель розбірна 15 кг">
+                    <input type="text" id="prod-name" name="prod_name" placeholder="Наприклад: Гантель розбірна 15 кг">
                     <span id="err-prod-name" class="error-msg"></span>
                 </div>
 
                 <div class="form-row">
                     <label for="prod-category">Категорія:</label>
-                    <select id="prod-category">
+                    <select id="prod-category" name="prod_category">
                         <option value="cardio">Кардіо та фітнес</option>
                         <option value="strength">Силове обладнання</option>
                     </select>
@@ -37,19 +37,19 @@
 
                 <div class="form-row">
                     <label for="prod-manufacturer">Виробник:</label>
-                    <input type="text" id="prod-manufacturer" placeholder="Наприклад: InterAtletika">
+                    <input type="text" id="prod-manufacturer" name="prod_manufacturer" placeholder="Наприклад: InterAtletika">
                     <span id="err-prod-manufacturer" class="error-msg"></span>
                 </div>
 
                 <div class="form-row">
                     <label for="prod-amount">Кількість на складі шт.:</label>
-                    <input type="number" id="prod-amount" min="0" placeholder="10">
+                    <input type="number" id="prod-amount" name="prod_amount" min="0" placeholder="10">
                     <span id="err-prod-amount" class="error-msg"></span>
                 </div>
 
                 <div class="form-row">
                     <label for="prod-img">Шлях до зображення:</label>
-                    <input type="text" id="prod-img" placeholder="content/any.png">
+                    <input type="text" id="prod-img" name="prod_img" placeholder="content/any.png">
                     <span id="err-prod-img" class="error-msg"></span>
                 </div>
 

@@ -50,21 +50,36 @@ function showTable() {
     }
 }
 
-function addNewProduct() {
+function deleteProduct(index) {
+    if (confirm(`Видалити товар "${adminProducts[index].name}"?`)) {
+        adminProducts.splice(index, 1);
+        saveProducts();
+        showTable();
+    }
+}
+
+function editAmount(index) {
+    const newAmount = prompt(`Нова кількість для "${adminProducts[index].name}":`, adminProducts[index].amount);
+    if (newAmount !== null && newAmount.trim() !== "" && !isNaN(newAmount) && Number(newAmount) >= 0) {
+        adminProducts[index].amount = Number(newAmount);
+        saveProducts();
+        showTable();
+    }
+}
+
+function validateProductForm() {
     document.getElementById("err-prod-name").textContent = "";
     document.getElementById("err-prod-amount").textContent = "";
     document.getElementById("err-prod-img").textContent = "";
     document.getElementById("err-prod-manufacturer").textContent = "";
 
     const name = document.getElementById("prod-name").value.trim();
-    const category = document.getElementById("prod-category").value;
     const amountStr = document.getElementById("prod-amount").value.trim();
     const imagePath = document.getElementById("prod-img").value.trim();
     const manufacturer = document.getElementById("prod-manufacturer").value.trim();
 
     let isValid = true;
-
-    if (name === "") {
+    if (name === "") { 
         document.getElementById("err-prod-name").textContent = "*введіть назву товару";
         isValid = false;
     }
@@ -82,39 +97,18 @@ function addNewProduct() {
     }
 
     if (!isValid) return false;
-
     const newProduct = {
         name: name,
-        category: category,
+        category: document.getElementById("prod-category").value,
         amount: Number(amountStr),
         image_path: imagePath,
         manufacturer: manufacturer
     };
-
-
     adminProducts.unshift(newProduct);
     saveProducts();
-    showTable();
 
-    document.getElementById("add-product-form").reset();
-    return false;
-}
+    return true;
 
-function deleteProduct(index) {
-    if (confirm(`Видалити товар "${adminProducts[index].name}"?`)) {
-        adminProducts.splice(index, 1);
-        saveProducts();
-        showTable();
-    }
-}
-
-function editAmount(index) {
-    const newAmount = prompt(`Нова кількість для "${adminProducts[index].name}":`, adminProducts[index].amount);
-    if (newAmount !== null && newAmount.trim() !== "" && !isNaN(newAmount) && Number(newAmount) >= 0) {
-        adminProducts[index].amount = Number(newAmount);
-        saveProducts();
-        showTable();
-    }
 }
 
 initAdmin();

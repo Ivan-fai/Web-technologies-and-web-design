@@ -9,9 +9,17 @@
 
 <body id="main">
 <div class = "main">
-    <div class = "header">
-        <h1>Обладнання для фітнес-тренувань</h1>
-        <img src="content/background.png" alt="photo" width="60%" height="170px">
+    <div class="header">
+        <img src="content/background.png" alt="Обладнання для фітнес-тренувань" class="header-bg">
+        <a id="nav-login" href="auth-form.html" class="header-log-btn" title="Увійти в особисттий кабінет">
+            Увійти
+        </a>
+        <a id="nav-logout" href="#" class="header-log-btn hidden" title="Вийти з акаунту" onclick="return logoutUser()">
+            Вийти
+        </a>
+        <div class="header-title-box">
+            <h1>Обладнання для фітнес-тренувань</h1>
+        </div>
     </div>
 
     <div class = "menu">
@@ -25,22 +33,7 @@
         </li>
 
         <li>
-            <a href="#" title="Що ми можемо для Вас зробити">Послуги</a>     
-            <ul>
-                <li><a href="#">Підібрати асортимент</a></li>
-                <li><a href="#">Консультація тренера</a></li>
-                <li><a href="#">Доставка та зборка</a></li>
-                <li><a href="#">Гарантійне обслуговування</a></li>
-            </ul>
-        </li>
-
-        <li>
-            <a href="#" title="Як з нами зв'язатися">Контакти</a> 
-            <ul>
-                <li><a href="#">Про нас</a></li>
-                <li><a href="#">Години роботи</a></li>
-                <li><a href="#">Місцерозташування</a></li>
-            </ul>
+            <a id="nav-info" href="#" onclick="return switchTab('info')">Про нас</a> 
         </li>
 
         </ul>
@@ -48,7 +41,6 @@
         <a id="nav-basket" href="#" class="basket-btn" title="Кошик" onclick="return switchTab('basket')">
             Кошик (<span id="basket-count">0</span>)
         </a>
-
     </div>
 
     <div class="details-wrapper page-section tab-home">
@@ -166,12 +158,16 @@
 
             <div class="category-tabs">
                 <button class="cat-btn active-cat" onclick="store.switchCategory('all', this)">Усі категорії</button>
-                <button class="cat-btn" onclick="store.switchCategory('cardio', this)">Кардіо та фітнес</button>
-                <button class="cat-btn" onclick="store.switchCategory('strength', this)">Силове обладнання</button>
+                <button class="cat-btn" onclick="store.switchCategory(1, this)">Кардіо та фітнес</button>
+                <button class="cat-btn" onclick="store.switchCategory(2, this)">Силове обладнання</button>
+                <button class="cat-btn" onclick="store.switchCategory(3, this)">Йога та пілатес</button>
+                <button class="cat-btn" onclick="store.switchCategory(4, this)">Функціональний тренінг</button>
+                <button class="cat-btn" onclick="store.switchCategory(5, this)">Аксесуари та реабілітація</button>
             </div>
 
             <div class="search-bar">
-                <input type="text" id="search-input" placeholder="Введіть назву товару..." 
+                <input type="text" id="search-input" placeholder="Введіть назву товару" 
+                    oninput="store.searchProducts(this.value)"
                     onkeydown="if(event.key === 'Enter') store.searchProducts(this.value)">
                 <button class="search-btn" onclick="store.searchProducts(document.getElementById('search-input').value)">
                     Пошук
@@ -189,13 +185,47 @@
         <div id="basket" class="basket-wrapper page-section tab-basket hidden">
             <div id="basket-section">
                 <h2>Ваш кошик замовлень</h2>
-            <div id="basket-list"></div>
+                <div id="basket-list"></div>
+            </div>
         </div>
-
     </div>
 
-    </div> 
+    <div id="about-us" class="about-us page-section tab-info hidden" style="margin-top: 30px;">
+        <div class="details-card">
+            <div class="details-info" style="text-align: center;">
+                <h2>Про компанію та інтернет-магазин</h2>
+            </div>
 
+            <div class="details-description">
+                <h3>Хто ми</h3>
+                <p>
+                    Ми спеціалізуємося на постачанні професійного та домашнього спортивного обладнання 
+                    для фітнес-клубів, реабілітаційних центрів і приватних тренувань. Працюємо напряму 
+                    з офіційними дистриб'юторами брендів InterAtletika, LiveUp, Hop-Sport та Adidas, 
+                    що гарантує оригінальність інвентарю та офіційну гарантію від виробника.
+                </p>
+                <br>
+
+                <h3>Наші переваги та сервіс</h3>
+                <p>
+                    Допомагаємо підібрати інвентар під конкретні цілі та площу приміщення - від базового 
+                    набору для домашніх занять до комплексного оснащення тренажерного залу. Забезпечуємо 
+                    швидку доставку по Україні, професійну збірку силових станцій та сервісне обслуговування.
+                </p>
+                <br>
+
+                <h3>Контактна інформація та графік роботи</h3>
+                <ul class="details-specs">
+                    <li><span>Адреса шоуруму та складу:</span> <b>м. Суми, вул. Харківська, 35</b></li>
+                    <li><span>Графік роботи:</span> <b>Пн–Пт: 09:00 – 19:00, Сб: 10:00 – 16:00</b></li>
+                    <li><span>Телефон відділу продажу:</span> <b>+38 (050) 123-45-67</b></li>
+                    <li><span>Електронна пошта:</span> <b>info@fitness-equip.ua</b></li>
+                    <li><span>Доставка та оплата:</span> <b>Нова Пошта, кур'єрська доставка, безготівковий розрахунок</b></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
 
     <div class = "footer">
         <p>©2026 Мізерний Іван</p>

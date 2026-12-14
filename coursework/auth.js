@@ -66,7 +66,6 @@ function validateLoginForm(){
         isValid = false;
     }
 
-
     //if registered open the full page
     if (isValid) {
         return true; 
@@ -86,3 +85,17 @@ function switchForm(target) {
         loginBox.classList.remove('hidden');
     }
 }
+//validation registration form from database
+window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
+    const error = params.get("error");
+
+    if (error === "no_user") {
+        document.getElementById("err-login-email").innerHTML = " *користувача з таким Email не знайдено";
+    } else if (error === "wrong_pass") {
+        document.getElementById("err-login-password").innerHTML = " *невірний пароль";
+    } else if (error === "email_already_exists") {
+        switchForm('register');
+        document.getElementById("err-email").innerHTML = " *користувач з таким Email вже зареєстрований";
+    }
+};

@@ -1,0 +1,401 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html{
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body {
+    background-color: #121212;
+    color: #E0E0E0;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+.header {
+    background-color: #1F1F1F;
+    border: 3px solid #FF5722;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header h1 {
+    color: #FFFFFF;
+    font-size: 22px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 12px;
+}
+
+/*buttons in header*/
+.nav-btn {
+    padding: 9px 18px;
+    background-color: #333333;
+    color: #FFFFFF;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.nav-btn:hover {
+    background-color: #FF5722;
+}
+
+.exit-btn:hover {
+    background-color: #B71C1C;
+}
+
+/*admin form*/
+.admin-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 25px;
+}
+
+.admin-form-box,
+.admin-table-box {
+    background-color: #1F1F1F;
+    border: 1px solid #2E2E2E;
+    border-radius: 6px;
+    padding: 22px;
+    overflow-x: auto;
+}
+
+.admin-form-box h2,
+.admin-table-box h2 {
+    color: #FFFFFF;
+    font-size: 18px;
+    margin-bottom: 18px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #333333;
+}
+
+/*form*/
+.form-row {
+    margin-bottom: 0;
+    margin-top: 20px;
+}
+
+.form-row label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #E0E0E0;
+}
+
+.form-row input,
+.form-row select,
+.form-row textarea {
+    width: 100%;
+    padding: 9px 11px;
+    background-color: #2A2A2A;
+    border: 1px solid #444444;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-row input:focus,
+.form-row select:focus,
+.form-row textarea:focus {
+    border-color: #FF5722;
+}
+
+.error-msg {
+    display: block;
+    color: #FF5252;
+    font-size: 12px;
+    margin-top: 4px;
+}
+
+.submit-btn {
+    grid-column: 1 / -1;
+    justify-self: end;
+    width: auto;
+    padding: 11px 28px;
+    margin-top: 4px;
+    background-color: #FF5722;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.submit-btn:hover {
+    background-color: #E64A19;
+}
+
+/*data table*/
+.products-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.products-table th,
+.products-table td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #2E2E2E;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.products-table th {
+    background-color: #262626;
+    color: #FF5722;
+    font-weight: bold;
+}
+.products-table td:nth-child(3) {
+    max-width: 280px;
+    word-wrap: break-word;
+}
+
+.img-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.img-cell img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background-color: #2A2A2A;
+    border-radius: 4px;
+    padding: 4px;
+}
+
+.img-path {
+    font-size: 12px;
+    color: #9E9E9E;
+    word-break: break-all;
+}
+
+.action-btns {
+    display: flex;
+    gap: 6px;
+}
+
+.btn-edit,
+.btn-delete {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    color: #FFFFFF;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.btn-edit {
+    background-color: #37474F;
+}
+
+.btn-edit:hover {
+    background-color: #455A64;
+}
+
+.btn-delete {
+    background-color: #C62828;
+}
+
+.btn-delete:hover {
+    background-color: #E53935;
+}
+
+.desc-field {
+    grid-column: 1 / 4;
+    grid-row: 2 / 4;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.desc-field textarea {
+    flex: 1;
+    min-height: 120px;
+    resize: vertical;
+}
+
+.price-field {
+    grid-column: 4 / 5;
+    grid-row: 2 / 3;
+}
+
+.img-field {
+    grid-column: 4 / 5;
+    grid-row: 3 / 4;
+    margin-bottom: 20px;
+}
+
+.submit-btn {
+    grid-column: 4 / 5;
+    grid-row: 4 / 5;
+    width: 100%;
+    padding: 10px 20px;
+    background-color: #FF5722;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.form-row input[type="file"] {
+    padding: 6px 8px;
+    font-size: 13px;
+    color: #BDBDBD;
+    cursor: pointer;
+}
+
+.form-row input[type="file"]::file-selector-button {
+    background-color: #37474F;
+    color: #FFFFFF;
+    border: none;
+    padding: 6px 12px;
+    margin-right: 12px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.form-row input[type="file"]::file-selector-button:hover {
+    background-color: #FF5722;
+}
+
+#add-product-form {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    align-items: start;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.78);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-box {
+    background-color: #1F1F1F;
+    border: 2px solid #FF5722;
+    border-radius: 8px;
+    width: 100%;
+    max-width: 720px;
+    padding: 24px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 12px;
+}
+
+.modal-header h2 {
+    color: #FFFFFF;
+    font-size: 18px;
+}
+
+.modal-close {
+    background: none;
+    border: none;
+    color: #B0B0B0;
+    font-size: 26px;
+    cursor: pointer;
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: #FF5722;
+}
+
+.modal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+}
+
+.modal-box textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+.modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+    padding-top: 14px;
+    border-top: 1px solid #333333;
+}
+
+.modal-save-btn {
+    padding: 9px 22px;
+    background-color: #FF5722;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.modal-save-btn:hover {
+    background-color: #E64A19;
+}
+
+/*for mobile*/
+@media (max-width: 768px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px 20px;
+        text-align: center;
+    }
+
+    #add-product-form,
+    .modal-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .desc-field,
+    .price-field,
+    .img-field,
+    .submit-btn {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}

@@ -98,6 +98,23 @@ async function checkAuth() {
         const response = await fetch("check_auth.php", { cache: "no-store" });
         const data = await response.json();
         isUserAuthorized = data.authorized === true;
+
+        if (data.authorized && data.role === 'admin') {
+            const headerActions = document.getElementById('header-actions');
+            if (headerActions && !document.getElementById('admin-back-btn')) {
+                const adminBtn = document.createElement('a');
+                adminBtn.id = 'admin-back-btn';
+                adminBtn.href = 'admin.html';
+                adminBtn.textContent = 'Назад в панель адміністратора';
+                adminBtn.className = 'header-log-btn';
+                headerActions.appendChild(adminBtn);
+            }
+        }
+        else{
+            const adminBtn = document.getElementById('admin-back-btn');
+            if (adminBtn)
+                 adminBtn.remove();
+        }
     } catch (e) {
         console.error("Помилка перевірки авторизації:", e);
     }
